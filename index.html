@@ -38,4 +38,5 @@ $('#restore').onchange=async e=>{try{let obj=JSON.parse(await e.target.files[0].
 $('#notify').onclick=async()=>{if(!('Notification'in window)){alert('مرورگر اعلان را پشتیبانی نمی‌کند');return}let p=await Notification.requestPermission();alert(p==='granted'?'مجوز اعلان داده شد. اعلان‌ها هنگام باز بودن برنامه بررسی می‌شوند.':'مجوز اعلان داده نشد.')};
 function reminders(){if(!('Notification'in window)||Notification.permission!=='granted')return;let now=new Date(),hm=now.toTimeString().slice(0,5);(data[key(now)]||[]).filter(t=>t.time===hm&&!t.done).forEach(t=>{let k='n-'+key(now)+'-'+t.id;if(!sessionStorage.getItem(k)){new Notification('یادآوری برنامه‌ریزی',{body:t.name});sessionStorage.setItem(k,'1')}})}
 $('#quote').textContent=['«موفقیت، نتیجه‌ی قدم‌های کوچک و پیوسته است.»','«هر روز فرصت تازه‌ای برای بهتر شدن است.»','«پشتکار، فاصله‌ی هدف تا رسیدن است.»'][new Date().getDate()%3];render();setInterval(reminders,30000);if('serviceWorker'in navigator)navigator.serviceWorker.register('./sw.js').catch(()=>{});
-</script></body></html>
+</script><!-- goals-panel-build -->
+</body></html>
