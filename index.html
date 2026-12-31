@@ -9,7 +9,7 @@
 .notice-item .notice-name{flex:1;min-width:130px;font-weight:700;font-size:13px}
 .notice-item small{display:block;color:#aab3d2;font-weight:400}
 .notice-item input[type=time]{background:#11162a;color:white;border:1px solid #59638d;border-radius:8px;padding:7px;font:inherit}
-.notice-actions{display:flex;gap:6px;flex-wrap:wrap}
+.notice-actions{display:flex;gap:6px;flex-wrap:wrap}.notice-sound{width:100%;display:flex;gap:7px;align-items:center;flex-wrap:wrap;margin-top:8px;padding-top:8px;border-top:1px solid #485477}.notice-sound label{font-size:11px;color:#c1c8e1}.notice-sound select,.notice-sound input[type=file]{max-width:100%;background:#11162a;color:white;border:1px solid #59638d;border-radius:8px;padding:7px;font:inherit;font-size:11px}.notice-sound select{flex:1;min-width:170px}.notice-sound .sound-status{font-size:10px;color:#aab3d2}
 .notice-settings{margin-top:12px;padding:12px;border:1px solid var(--line);border-radius:13px;background:#171b30}
 .notice-settings label{font-size:12px}
 .notice-settings input[type=text]{width:100%;margin-top:7px;padding:10px;border-radius:9px;border:1px solid var(--line);background:#11162a;color:white;font:inherit}
@@ -45,13 +45,7 @@
   <div class="head"><h3>اعلان‌ها</h3><span class="muted" id="noticeDate"></span></div>
   <p class="muted">فعالیت‌های روز انتخاب‌شده در این بخش نمایش داده می‌شوند. برای هر فعالیت می‌توانی زمان اعلان جداگانه تعیین کنی.</p>
   <div id="noticeTasks"></div>
-  <div class="notice-settings">
-   <b>صدای هشدار</b>
-   <p class="muted">می‌توانی یک فایل صوتی کوتاه از گوشی انتخاب کنی؛ در غیر این صورت صدای پیش‌فرض پخش می‌شود.</p>
-   <input id="alarmSoundFile" type="file" accept="audio/*">
-   <button class="btn" id="clearAlarmSound" type="button">استفاده از صدای پیش‌فرض</button>
-   <small id="alarmSoundStatus" class="muted"></small>
-  </div>
+  <p class="muted">برای هر فعالیت می‌توانی صدای جداگانه انتخاب کنی؛ اگر انتخاب نکنی، یکی از چهار موسیقی بی‌کلام به‌صورت تصادفی پخش می‌شود.</p>
   <p class="muted">برای دریافت هشدار، مجوز اعلان مرورگر را فعال کن و سایت را باز نگه دار. هشدار و شمارش معکوس در نسخه وب هنگام بسته بودن مرورگر تضمین‌شده نیست.</p>
  </section>
 
@@ -124,32 +118,64 @@ function isNoticeLocked(t){
  let current=now.getHours()*60+now.getMinutes();return current>=start&&current<end&&key(now)===key(selected);
 }
 function renderNotifications(){
- if(!$('#noticeTasks'))return;
- $('#noticeDate').textContent='اعلان‌های '+jdate(selected);
- let ar=tasks(selected);
- $('#noticeTasks').innerHTML=ar.map(t=>{
-  let n=noticeSettings[t.id]||{},locked=isNoticeLocked(t);
-  return '<div class="notice-item"><div class="notice-name">'+esc(t.name)+'<small>'+(n.enabled?'اعلان فعال: '+esc(n.start)+' تا '+esc(n.end):'اعلان تنظیم نشده')+(locked?' · در حال اجرا و قفل ویرایش':'')+'</small></div><div class="notice-actions">'+(n.enabled?'<button class="btn" data-notice-edit="'+esc(t.id)+'" '+(locked?'disabled':'')+'>ویرایش زمان</button><button class="btn" data-notice-off="'+esc(t.id)+'" '+(locked?'disabled':'')+'>لغو اعلان</button>':'<button class="btn primary" data-notice-on="'+esc(t.id)+'">تأیید اعلان</button>')+'</div></div>';
- }).join('')||'<p class="muted">برای این روز هنوز فعالیتی ثبت نشده است.</p>';
- $('#noticeTasks').querySelectorAll('[data-notice-on],[data-notice-edit]').forEach(b=>b.onclick=()=>{
-  let t=ar.find(x=>x.id===(b.dataset.noticeOn||b.dataset.noticeEdit));if(!t)return;
-  if(isNoticeLocked(t)){alert('این فعالیت در حال اجراست و زمان اعلانش قابل تغییر نیست.');return}
-  let old=noticeSettings[t.id]||{},start=prompt('از چه ساعتی؟ (مثلاً 06:00)',old.start||'08:00');if(start===null)return;
-  let end=prompt('تا چه ساعتی؟ (مثلاً 08:00)',old.end||'09:00');if(end===null)return;
-  let sm=timeMinutes(start),em=timeMinutes(end);if(sm===null||em===null||em<=sm){alert('ساعت‌ها را درست وارد کن؛ ساعت پایان باید بعد از شروع و در همان روز باشد.');return}
-  noticeSettings[t.id]={start,end,enabled:true,triggered:false,completed:false};saveNoticeSettings();renderNotifications();startReminderLoop();
- });
- $('#noticeTasks').querySelectorAll('[data-notice-off]').forEach(b=>b.onclick=()=>{let id=b.dataset.noticeOff;if(isNoticeLocked(ar.find(t=>t.id===id))){alert('در زمان اجرای فعالیت نمی‌توان اعلان آن را لغو کرد.');return}if(confirm('اعلان این فعالیت لغو شود؟')){delete noticeSettings[id];saveNoticeSettings();renderNotifications()}});
+  if(!$('#noticeTasks'))return;
+  $('#noticeDate').textContent='اعلان‌های '+jdate(selected);
+  let ar=tasks(selected);
+  const soundOptions='<option value="random">تصادفی از چهار موسیقی</option><option value="preset:1">۱. Motivational Ident</option><option value="preset:2">۲. Good Feelings</option><option value="preset:3">۳. Another Successful Day</option><option value="preset:4">۴. Bright Blocks</option><option value="custom">صدای دلخواه من</option>';
+  $('#noticeTasks').innerHTML=ar.map(t=>{
+   let n=noticeSettings[t.id]||{},locked=isNoticeLocked(t),mode=n.soundMode||'random';
+   return '<div class="notice-item"><div class="notice-name">'+esc(t.name)+'<small>'+(n.enabled?'اعلان فعال: '+esc(n.start)+' تا '+esc(n.end):'اعلان تنظیم نشده')+(locked?' · در حال اجرا و قفل ویرایش':'')+'</small></div><div class="notice-actions">'+(n.enabled?'<button class="btn" data-notice-edit="'+esc(t.id)+'" '+(locked?'disabled':'')+'>ویرایش زمان</button><button class="btn" data-notice-off="'+esc(t.id)+'" '+(locked?'disabled':'')+'>لغو اعلان</button>':'<button class="btn primary" data-notice-on="'+esc(t.id)+'">تأیید اعلان</button>')+'</div><div class="notice-sound"><label>صدای این فعالیت:</label><select data-sound-select="'+esc(t.id)+'">'+soundOptions+'</select><input data-sound-file="'+esc(t.id)+'" type="file" accept="audio/*" '+(mode==='custom'?'':'hidden')+'><button class="btn" data-sound-test="'+esc(t.id)+'" type="button">پخش آزمایشی</button><span class="sound-status">'+(mode==='custom'&&n.customAudio?'صدای دلخواه ذخیره شده':mode==='custom'?'هنوز فایلی انتخاب نشده؛ فعلاً صدای تصادفی پخش می‌شود':'')+'</span></div></div>';
+  }).join('')||'<p class="muted">برای این روز هنوز فعالیتی ثبت نشده است.</p>';
+  $('#noticeTasks').querySelectorAll('[data-sound-select]').forEach(sel=>{
+   let id=sel.dataset.soundSelect,n=noticeSettings[id]||{};sel.value=n.soundMode||'random';
+   sel.onchange=()=>{let x=noticeSettings[id]||{};x.soundMode=sel.value;if(sel.value!=='custom')delete x.customAudio;noticeSettings[id]=x;saveNoticeSettings();renderNotifications()};
+  });
+  $('#noticeTasks').querySelectorAll('[data-sound-file]').forEach(inp=>inp.onchange=()=>{
+   let file=inp.files&&inp.files[0];if(!file)return;
+   if(!file.type.startsWith('audio/')){alert('لطفاً یک فایل صوتی انتخاب کن.');inp.value='';return}
+   if(file.size>2*1024*1024){alert('حجم فایل باید کمتر از ۲ مگابایت باشد.');inp.value='';return}
+   let id=inp.dataset.soundFile,reader=new FileReader();
+   reader.onload=()=>{let x=noticeSettings[id]||{};x.soundMode='custom';x.customAudio=String(reader.result);noticeSettings[id]=x;try{saveNoticeSettings();renderNotifications()}catch(e){delete x.customAudio;alert('حافظه مرورگر برای ذخیره این فایل کافی نیست. یک فایل کوتاه‌تر انتخاب کن.')}};
+   reader.readAsDataURL(file);
+  });
+  $('#noticeTasks').querySelectorAll('[data-sound-test]').forEach(b=>b.onclick=()=>{let id=b.dataset.soundTest,n=noticeSettings[id]||{};playAlarmSound(n);});
+  $('#noticeTasks').querySelectorAll('[data-notice-on],[data-notice-edit]').forEach(b=>b.onclick=()=>{
+   let t=ar.find(x=>x.id===(b.dataset.noticeOn||b.dataset.noticeEdit));if(!t)return;
+   if(isNoticeLocked(t)){alert('این فعالیت در حال اجراست و زمان اعلانش قابل تغییر نیست.');return}
+   let old=noticeSettings[t.id]||{},start=prompt('از چه ساعتی؟ (مثلاً 06:00)',old.start||'08:00');if(start===null)return;
+   let end=prompt('تا چه ساعتی؟ (مثلاً 08:00)',old.end||'09:00');if(end===null)return;
+   let sm=timeMinutes(start),em=timeMinutes(end);if(sm===null||em===null||em<=sm){alert('ساعت‌ها را درست وارد کن؛ ساعت پایان باید بعد از شروع و در همان روز باشد.');return}
+   noticeSettings[t.id]={...old,start,end,enabled:true,triggered:false,completed:false};saveNoticeSettings();renderNotifications();startReminderLoop();
+  });
+  $('#noticeTasks').querySelectorAll('[data-notice-off]').forEach(b=>b.onclick=()=>{let id=b.dataset.noticeOff;if(isNoticeLocked(ar.find(t=>t.id===id))){alert('در زمان اجرای فعالیت نمی‌توان اعلان آن را لغو کرد.');return}if(confirm('اعلان این فعالیت لغو شود؟')){delete noticeSettings[id];saveNoticeSettings();renderNotifications()}});
 }
-let alarmAudio=null,activeAlarm=null,alarmInterval=null,mathExpected=null,countdownInterval=null;const soundKey=storageKey+'_alarmSound';let customAlarmSound=localStorage.getItem(soundKey)||'';
-function beepStart(){beepStop();try{let AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;alarmAudio=new AC();let osc=alarmAudio.createOscillator(),gain=alarmAudio.createGain();osc.type='sine';osc.frequency.value=880;gain.gain.value=.12;osc.connect(gain);gain.connect(alarmAudio.destination);osc.start();alarmInterval=setInterval(()=>{if(!alarmAudio)return;osc.frequency.value=osc.frequency.value===880?660:880},450);window._alarmOsc=osc}catch(e){}}
-function beepStop(){if(alarmInterval)clearInterval(alarmInterval);alarmInterval=null;try{if(window._alarmOsc)window._alarmOsc.stop()}catch(e){}try{if(alarmAudio){if(typeof alarmAudio.pause==='function'){alarmAudio.pause();alarmAudio.currentTime=0}else alarmAudio.close()}}catch(e){}alarmAudio=null;window._alarmOsc=null}
+const builtinAlarmSounds={1:'./assets/notifications/sound-1.mp3',2:'./assets/notifications/sound-2.mp3',3:'./assets/notifications/sound-3.mp3',4:'./assets/notifications/sound-4.mp3'};
+let alarmAudio=null,alarmContext=null,alarmOsc=null,activeAlarm=null,alarmInterval=null,mathExpected=null,countdownInterval=null;
+function beepFallback(){
+ try{let AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;alarmContext=new AC();alarmOsc=alarmContext.createOscillator();let gain=alarmContext.createGain();alarmOsc.type='sine';alarmOsc.frequency.value=880;gain.gain.value=.12;alarmOsc.connect(gain);gain.connect(alarmContext.destination);alarmOsc.start();alarmInterval=setInterval(()=>{if(alarmOsc)alarmOsc.frequency.value=alarmOsc.frequency.value===880?660:880},450)}catch(e){}
+}
+function playAlarmSound(setting){
+ beepStop();
+ let mode=setting&&setting.soundMode||'random',src='';
+ if(mode==='custom'&&setting.customAudio)src=setting.customAudio;
+ else if(mode.startsWith('preset:'))src=builtinAlarmSounds[Number(mode.split(':')[1])]||'';
+ else {let n=1+Math.floor(Math.random()*4);src=builtinAlarmSounds[n]}
+ if(!src){beepFallback();return}
+ alarmAudio=new Audio(src);alarmAudio.loop=true;alarmAudio.volume=.8;
+ let p=alarmAudio.play();if(p&&typeof p.catch==='function')p.catch(()=>{beepStop();beepFallback()});
+}
+function beepStop(){
+ if(alarmInterval)clearInterval(alarmInterval);alarmInterval=null;
+ try{if(alarmAudio){alarmAudio.pause();alarmAudio.currentTime=0}}catch(e){}alarmAudio=null;
+ try{if(alarmOsc)alarmOsc.stop()}catch(e){}alarmOsc=null;
+ try{if(alarmContext)alarmContext.close()}catch(e){}alarmContext=null;
+}
 function showAlarm(dateKey,task,setting){
  activeAlarm={dateKey,taskId:task.id,setting};let x=Math.floor(Math.random()*8)+2,y=Math.floor(Math.random()*8)+2,plus=Math.random()<.5;mathExpected=plus?x+y:x-y;$('#mathQuestion').textContent=plus?(x+' + '+y+' = ؟'):(Math.max(x,y)+' − '+Math.min(x,y)+' = ؟');mathExpected=plus?x+y:Math.max(x,y)-Math.min(x,y);
- $('#alarmTitle').textContent='زمان شروع: '+task.name;$('#alarmMotivation').textContent=pickMotivation();$('#mathAnswer').value='';$('#mathError').textContent='';$('#alarmOverlay').classList.add('show');beepStart();if('Notification'in window&&Notification.permission==='granted')new Notification('زمان شروع فعالیت',{body:task.name+'؛ '+pickMotivation()});
+ $('#alarmTitle').textContent='زمان شروع: '+task.name;$('#alarmMotivation').textContent=pickMotivation();$('#mathAnswer').value='';$('#mathError').textContent='';$('#alarmOverlay').classList.add('show');playAlarmSound(setting);if('Notification'in window&&Notification.permission==='granted')new Notification('زمان شروع فعالیت',{body:task.name+'؛ '+pickMotivation()});
 }
 $('#submitMath').onclick=()=>{
- if(!activeAlarm)return;let val=Number($('#mathAnswer').value.trim());if(!Number.isFinite(val)||val!==mathExpected){$('#mathError').textContent='پاسخ درست نیست؛ دوباره تلاش کن.';$('#mathAnswer').value='';beepStart();return}
+ if(!activeAlarm)return;let val=Number($('#mathAnswer').value.trim());if(!Number.isFinite(val)||val!==mathExpected){$('#mathError').textContent='پاسخ درست نیست؛ دوباره تلاش کن.';$('#mathAnswer').value='';return}
  beepStop();$('#alarmOverlay').classList.remove('show');let s=activeAlarm.setting;s.triggered=true;s.startedAt=Date.now();s.completed=false;saveNoticeSettings();activeAlarm=null;renderNotifications();renderCountdowns();
 };
 function renderCountdowns(){
