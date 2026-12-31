@@ -1,5 +1,5 @@
-const CACHE='mr-planner-v8';
-const ASSETS=['./','./index.html','./manifest.webmanifest','./icon.svg'];
+const CACHE='mr-planner-v9';
+const ASSETS=['./','./index.html','./manifest.webmanifest','./icon.svg','./assets/plan-pishtaz-icon.webp'];
 
 self.addEventListener('install',event=>{
   event.waitUntil((async()=>{

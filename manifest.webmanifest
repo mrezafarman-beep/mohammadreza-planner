@@ -10,6 +10,12 @@
   "theme_color": "#101326",
   "icons": [
     {
+      "src": "./assets/plan-pishtaz-icon.webp",
+      "sizes": "128x128",
+      "type": "image/webp",
+      "purpose": "any"
+    },
+    {
       "src": "./icon.svg",
       "sizes": "any",
       "type": "image/svg+xml",
