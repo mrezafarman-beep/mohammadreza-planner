@@ -108,9 +108,6 @@ function renderMotivation(){
 }
 document.querySelectorAll('input[name="quoteMode"]').forEach(r=>r.onchange=()=>{motivationSettings.mode=r.value;saveMotivation()});
 $('#addCustomQuote').onclick=()=>{let q=$('#customQuoteInput').value.trim();if(!q)return;motivationSettings.items.push(q);$('#customQuoteInput').value='';saveMotivation()};
-$('#alarmSoundStatus').textContent=customAlarmSound?'صدای دلخواه ذخیره شده است.':'صدای پیش‌فرض فعال است.';
-$('#alarmSoundFile').onchange=()=>{let file=$('#alarmSoundFile').files[0];if(!file)return;if(!file.type.startsWith('audio/')){alert('لطفاً یک فایل صوتی انتخاب کن.');return}if(file.size>2*1024*1024){alert('حجم فایل باید کمتر از ۲ مگابایت باشد.');return}let reader=new FileReader();reader.onload=()=>{customAlarmSound=String(reader.result);try{localStorage.setItem(soundKey,customAlarmSound);$('#alarmSoundStatus').textContent='صدای دلخواه ذخیره شد.'}catch(e){customAlarmSound='';alert('حافظه مرورگر برای ذخیره این فایل کافی نیست. یک فایل کوتاه‌تر انتخاب کن.')}};reader.readAsDataURL(file)};
-$('#clearAlarmSound').onclick=()=>{customAlarmSound='';localStorage.removeItem(soundKey);$('#alarmSoundFile').value='';$('#alarmSoundStatus').textContent='صدای پیش‌فرض فعال است.'};
 function timeMinutes(s){if(!/^([01]?[0-9]|2[0-3]):[0-5][0-9]$/.test(s||''))return null;let p=s.split(':').map(Number);return p[0]*60+p[1]}
 function isNoticeLocked(t){
  if(!t)return false;let n=noticeSettings[t.id];if(!n||!n.enabled)return false;
@@ -124,7 +121,7 @@ function renderNotifications(){
   const soundOptions='<option value="random">تصادفی از چهار موسیقی</option><option value="preset:1">۱. Motivational Ident</option><option value="preset:2">۲. Good Feelings</option><option value="preset:3">۳. Another Successful Day</option><option value="preset:4">۴. Bright Blocks</option><option value="custom">صدای دلخواه من</option>';
   $('#noticeTasks').innerHTML=ar.map(t=>{
    let n=noticeSettings[t.id]||{},locked=isNoticeLocked(t),mode=n.soundMode||'random';
-   return '<div class="notice-item"><div class="notice-name">'+esc(t.name)+'<small>'+(n.enabled?'اعلان فعال: '+esc(n.start)+' تا '+esc(n.end):'اعلان تنظیم نشده')+(locked?' · در حال اجرا و قفل ویرایش':'')+'</small></div><div class="notice-actions">'+(n.enabled?'<button class="btn" data-notice-edit="'+esc(t.id)+'" '+(locked?'disabled':'')+'>ویرایش زمان</button><button class="btn" data-notice-off="'+esc(t.id)+'" '+(locked?'disabled':'')+'>لغو اعلان</button>':'<button class="btn primary" data-notice-on="'+esc(t.id)+'">تأیید اعلان</button>')+'</div><div class="notice-sound"><label>صدای این فعالیت:</label><select data-sound-select="'+esc(t.id)+'">'+soundOptions+'</select><input data-sound-file="'+esc(t.id)+'" type="file" accept="audio/*" '+(mode==='custom'?'':'hidden')+'><button class="btn" data-sound-test="'+esc(t.id)+'" type="button">پخش آزمایشی</button><span class="sound-status">'+(mode==='custom'&&n.customAudio?'صدای دلخواه ذخیره شده':mode==='custom'?'هنوز فایلی انتخاب نشده؛ فعلاً صدای تصادفی پخش می‌شود':'')+'</span></div></div>';
+   return '<div class="notice-item"><div class="notice-name">'+esc(t.name)+'<small>'+(n.enabled?'اعلان فعال: '+esc(n.start)+' تا '+esc(n.end):'اعلان تنظیم نشده')+(locked?' · در حال اجرا و قفل ویرایش':'')+'</small></div><div class="notice-actions">'+(n.enabled?'<button class="btn" data-notice-edit="'+esc(t.id)+'" '+(locked?'disabled':'')+'>ویرایش زمان</button><button class="btn" data-notice-off="'+esc(t.id)+'" '+(locked?'disabled':'')+'>لغو اعلان</button>':'<button class="btn primary" data-notice-on="'+esc(t.id)+'">تأیید اعلان</button>')+'</div><div class="notice-sound"><label>صدای این فعالیت:</label><select data-sound-select="'+esc(t.id)+'">'+soundOptions+'</select><input data-sound-file="'+esc(t.id)+'" type="file" accept="audio/*" '+(mode==='custom'?'':'hidden')+'><button class="btn" data-sound-test="'+esc(t.id)+'" type="button">پخش آزمایشی</button><button class="btn" data-sound-stop="'+esc(t.id)+'" type="button">توقف صدا</button><span class="sound-status">'+(mode==='custom'&&n.customAudio?'صدای دلخواه ذخیره شده':mode==='custom'?'هنوز فایلی انتخاب نشده؛ فعلاً صدای تصادفی پخش می‌شود':'')+'</span></div></div>';
   }).join('')||'<p class="muted">برای این روز هنوز فعالیتی ثبت نشده است.</p>';
   $('#noticeTasks').querySelectorAll('[data-sound-select]').forEach(sel=>{
    let id=sel.dataset.soundSelect,n=noticeSettings[id]||{};sel.value=n.soundMode||'random';
@@ -139,6 +136,7 @@ function renderNotifications(){
    reader.readAsDataURL(file);
   });
   $('#noticeTasks').querySelectorAll('[data-sound-test]').forEach(b=>b.onclick=()=>{let id=b.dataset.soundTest,n=noticeSettings[id]||{};playAlarmSound(n);});
+  $('#noticeTasks').querySelectorAll('[data-sound-stop]').forEach(b=>b.onclick=()=>beepStop());
   $('#noticeTasks').querySelectorAll('[data-notice-on],[data-notice-edit]').forEach(b=>b.onclick=()=>{
    let t=ar.find(x=>x.id===(b.dataset.noticeOn||b.dataset.noticeEdit));if(!t)return;
    if(isNoticeLocked(t)){alert('این فعالیت در حال اجراست و زمان اعلانش قابل تغییر نیست.');return}
