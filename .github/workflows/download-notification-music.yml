@@ -16,33 +16,54 @@ jobs:
       - name: Download the four selected instrumental tracks
         run: |
           python - <<'PY'
-          import re, requests, pathlib, sys
+          import json, re, requests, pathlib, sys
+          from urllib.parse import quote, urljoin
           tracks = [
-            ("https://pixabay.com/music/introoutro-motivational-ident-main-9923/", "sound-1.mp3"),
-            ("https://pixabay.com/music/corporate-good-feelings-short-version-155847/", "sound-2.mp3"),
-            ("https://pixabay.com/music/corporate-another-successful-day-short-2-version-156106/", "sound-3.mp3"),
-            ("https://pixabay.com/music/upbeat-bright-blocks-uplifting-motivational-marimba-corporate-422675/", "sound-4.mp3"),
+            ("motivational ident", 9923, "sound-1.mp3"),
+            ("good feelings short version", 155847, "sound-2.mp3"),
+            ("another successful day short 2 version", 156106, "sound-3.mp3"),
+            ("bright blocks", 422675, "sound-4.mp3"),
           ]
           out = pathlib.Path("assets/notifications")
           out.mkdir(parents=True, exist_ok=True)
           session = requests.Session()
-          session.headers.update({"User-Agent":"Mozilla/5.0 (compatible; PlannerMusicSetup/1.0)"})
-          for page, name in tracks:
-            html = session.get(page, timeout=30).text.replace("\\/", "/").replace("&amp;", "&")
-            urls = re.findall(r'https://cdn\.pixabay\.com/audio/[^"\s<>]+?\.mp3(?:\?[^"\s<>]*)?', html)
-            if not urls:
-              urls = re.findall(r'https://cdn\.pixabay\.com/audio/[^"\s<>]+', html)
-            if not urls:
-              print("Could not locate MP3 for", page)
+          session.headers.update({
+            "User-Agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+            "Accept":"text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8",
+            "Accept-Language":"en-US,en;q=0.9",
+            "Sec-Ch-Ua":'"Chromium";v="131", "Not_A Brand";v="24"',
+            "Sec-Ch-Ua-Mobile":"?0",
+            "Sec-Ch-Ua-Platform":'"Windows"',
+            "Sec-Fetch-Dest":"document",
+            "Sec-Fetch-Mode":"navigate",
+            "Sec-Fetch-Site":"none",
+            "Sec-Fetch-User":"?1",
+            "Upgrade-Insecure-Requests":"1",
+          })
+          for query, track_id, filename in tracks:
+            slug = quote(re.sub(r"\s+", "-", query.strip().lower()), safe="-")
+            page = f"https://pixabay.com/music/search/{slug}/"
+            html = session.get(page, timeout=30).text.replace("\\/", "/")
+            match = re.search(r'window\.__BOOTSTRAP_URL__\s*=\s*["\']([^"\']+)["\']', html)
+            audio_url = None
+            if match:
+              bootstrap_url = urljoin("https://pixabay.com", match.group(1))
+              headers = {"Accept":"application/json, text/plain, */*", "Referer":page, "Sec-Fetch-Dest":"empty", "Sec-Fetch-Mode":"cors", "Sec-Fetch-Site":"same-origin"}
+              data = session.get(bootstrap_url, headers=headers, timeout=30).json()
+              for item in data.get("page", {}).get("results", []):
+                if int(item.get("id", -1)) == track_id:
+                  audio_url = (item.get("sources") or {}).get("src")
+                  break
+            if not audio_url:
+              print("Could not resolve Pixabay audio for", query, "track id", track_id)
               sys.exit(1)
-            url = max(urls, key=len)
-            response = session.get(url, timeout=60)
+            response = session.get(audio_url, headers={"Referer":"https://pixabay.com/"}, timeout=60)
             response.raise_for_status()
             if not (response.content.startswith(b"ID3") or response.content.startswith(b"\xff\xfb") or response.content.startswith(b"\xff\xf3") or response.content.startswith(b"\xff\xf2")):
-              print("Downloaded file is not a valid MP3:", name)
+              print("Downloaded file is not a valid MP3:", filename, response.headers.get("content-type"))
               sys.exit(1)
-            (out / name).write_bytes(response.content)
-            print("Downloaded", name, len(response.content))
+            (out / filename).write_bytes(response.content)
+            print("Downloaded", filename, len(response.content))
           PY
       - name: Commit music assets
         run: |
