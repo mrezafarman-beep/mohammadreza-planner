@@ -1,4 +1,4 @@
-const CACHE='mr-planner-v9';
+const CACHE='mr-planner-v10';
 const ASSETS=['./','./index.html','./manifest.webmanifest','./icon.svg','./assets/plan-pishtaz-icon.webp'];
 
 self.addEventListener('install',event=>{
