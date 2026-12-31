@@ -76,7 +76,8 @@
  </section>
 <div class="footer">برنامه‌ریزی شخصی؛ از همین‌جا شروع کن ✦</div></main>
 <script>
-setTimeout(()=>{const splash=document.getElementById('appSplash');if(splash){splash.classList.add('hide');setTimeout(()=>splash.remove(),400)}},3000);\nconst $=s=>document.querySelector(s),fa=n=>new Intl.NumberFormat('fa-IR').format(n),key=d=>{const y=d.getFullYear(),m=String(d.getMonth()+1).padStart(2,'0'),day=String(d.getDate()).padStart(2,'0');return y+'-'+m+'-'+day},today=new Date();
+setTimeout(()=>{const splash=document.getElementById('appSplash');if(splash){splash.classList.add('hide');setTimeout(()=>splash.remove(),400)}},3000);
+const $=s=>document.querySelector(s),fa=n=>new Intl.NumberFormat('fa-IR').format(n),key=d=>{const y=d.getFullYear(),m=String(d.getMonth()+1).padStart(2,'0'),day=String(d.getDate()).padStart(2,'0');return y+'-'+m+'-'+day},today=new Date();
 today.setHours(12,0,0,0);let selected=new Date(today),view=new Date(today);
 const peopleKey='mrPlannerPeople';let people=JSON.parse(localStorage.getItem(peopleKey)||'[]');let activeId=new URLSearchParams(location.search).get('person'),activePerson=people.find(p=>p.id===activeId),isPersonPage=!!(activeId&&activePerson);if(activeId&&!activePerson){history.replaceState(null,'',location.pathname);activeId=null}const storageKey=isPersonPage?(activeId==='default'?'mrPlanner':'mrPlanner_person_'+activeId):'mrPlanner';let data=JSON.parse(localStorage.getItem(storageKey)||'{}');$('#pageHeading').textContent=isPersonPage?'برنامه‌ریزی '+activePerson.name:'برنامه‌ریزی';document.title=$('#pageHeading').textContent;
 const days=['شنبه','یکشنبه','دوشنبه','سه‌شنبه','چهارشنبه','پنجشنبه','جمعه'],base=[[],[],[],[],[],[],[]];
