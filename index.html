@@ -3,12 +3,60 @@
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;700;800&display=swap');
 :root{--bg:#0d1020;--p:#191e35;--p2:#242b49;--line:#3a4265;--cyan:#47d7e8;--pink:#ff65a8;--muted:#a9b0ca}*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 5% 0%,#29305a,transparent 35%),radial-gradient(circle at 100% 20%,#3c1f51,transparent 30%),var(--bg);color:#f4f4ff;font-family:Vazirmatn,sans-serif}main{max-width:740px;margin:auto;padding:16px}.hero,.panel,.stat{border:1px solid var(--line);border-radius:20px;background:linear-gradient(145deg,#20284b,#171b30);padding:16px;margin-bottom:12px}.hero{background:linear-gradient(120deg,#26386b,#58294f,#16495b);padding:22px}.hero h1{margin:5px 0;font-size:27px}.topbar{display:flex;align-items:center;justify-content:flex-start;gap:10px;direction:rtl}.topbar h1{margin:5px 0;font-size:27px}.person-menu{position:relative}.menu-pop{position:absolute;z-index:20;left:0;top:calc(100% + 8px);min-width:190px;padding:8px;border:1px solid var(--line);border-radius:14px;background:#171b30;box-shadow:0 12px 30px #0008}.menu-pop[hidden]{display:none}.menu-pop button{display:block;width:100%;text-align:right;margin:3px 0}.menu-pop .menu-add{border-color:#47d7e8;color:#8cecf4}.hero p,.muted{color:#c1c8e1;font-size:12px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.stat{text-align:center;padding:10px}.stat b{display:block;color:var(--cyan);font-size:20px}.stat span{font-size:11px;color:var(--muted)}.head{display:flex;justify-content:space-between;align-items:center;gap:8px}.btn{border:1px solid #59638d;border-radius:11px;background:var(--p2);color:white;padding:9px 12px;font:inherit;font-size:12px}.primary{background:linear-gradient(120deg,#0b9eae,#625ad5);border:0}.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin-top:12px}.cal button{border:0;border-radius:9px;background:#252d4b;color:white;padding:10px 0;font:inherit;font-size:12px}.cal .selected{background:#087f9d;outline:2px solid #6be4ed}.cal .today{border:1px solid #ffd166}.dow{text-align:center;color:#aab3d2;font-size:11px}.task{display:flex;gap:9px;align-items:center;padding:10px;background:#232a46;border-radius:12px;margin-top:8px}.task input{accent-color:#5ce0ae;width:19px;height:19px}.task span{flex:1;font-size:13px}.task small{color:#aab3d2;display:block}.task.done span{text-decoration:line-through;color:#9aa3b9}.task button{background:none;border:0;color:#d4dcf7;font-size:17px}.weekitem{border-bottom:1px solid var(--line);padding:9px 0;font-size:12px}.weekitem small{color:#aab3d2}.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.quote{background:#ffffff18;border-radius:12px;padding:10px;margin-top:12px;font-size:13px}.goal-toggle{width:100%;display:flex;align-items:center;justify-content:space-between;text-align:right;border:1px solid #59638d;border-radius:13px;background:linear-gradient(110deg,#27365d,#45284f);color:#fff;padding:11px 14px;font:inherit;font-weight:700;font-size:14px}.goal-toggle span:last-child{font-size:11px;color:#8cecf4}.goal-content[hidden]{display:none}.goal-content{padding-top:8px}.goal-input{display:block;width:100%;margin-top:9px;padding:12px;border:1px solid var(--line);border-radius:11px;background:#11162a;color:#fff;font:inherit;font-size:13px;outline-color:var(--cyan)}.goal-description{min-height:78px;resize:vertical}.goal-card{margin-top:7px;padding:9px;border:1px solid #485477;border-radius:13px;background:linear-gradient(120deg,#252e4d,#302344)}.goal-card b{display:block;color:#8cecf4}.goal-card p{margin:7px 0 0;color:#d4d9eb;font-size:12px;white-space:pre-wrap}.goal-actions{display:flex;gap:7px;margin-top:9px}.goal-actions button{padding:4px 8px}.person-row{display:flex;align-items:center;gap:5px;margin:3px 0}.person-row .person-open{flex:1;text-align:right}.person-row .person-edit,.person-row .person-delete{width:34px;padding:6px 0;text-align:center}.person-row .person-delete{color:#ff9bad;border-color:#805064}.footer{text-align:center;color:#9aa3b9;font-size:11px;padding:15px}
+
+.notify-panel{background:linear-gradient(145deg,#20284b,#252044)}
+.notice-item{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:11px;margin-top:8px;border:1px solid #485477;border-radius:13px;background:#232a46}
+.notice-item .notice-name{flex:1;min-width:130px;font-weight:700;font-size:13px}
+.notice-item small{display:block;color:#aab3d2;font-weight:400}
+.notice-item input[type=time]{background:#11162a;color:white;border:1px solid #59638d;border-radius:8px;padding:7px;font:inherit}
+.notice-actions{display:flex;gap:6px;flex-wrap:wrap}
+.notice-settings{margin-top:12px;padding:12px;border:1px solid var(--line);border-radius:13px;background:#171b30}
+.notice-settings label{font-size:12px}
+.notice-settings input[type=text]{width:100%;margin-top:7px;padding:10px;border-radius:9px;border:1px solid var(--line);background:#11162a;color:white;font:inherit}
+.notice-quote{padding:10px;margin-top:8px;border-radius:10px;background:#ffffff14;font-size:12px}
+#alarmOverlay{position:fixed;inset:0;z-index:1000;background:#080b18ed;display:none;align-items:center;justify-content:center;padding:18px}
+#alarmOverlay.show{display:flex}
+.alarm-card{width:min(440px,100%);padding:22px;border:1px solid #6975a8;border-radius:20px;background:linear-gradient(145deg,#26365f,#3c234d);text-align:center}
+.alarm-card input{width:100%;padding:12px;margin:12px 0;border-radius:10px;border:1px solid #7180b5;background:#11162a;color:white;font:inherit;text-align:center;font-size:20px}
+.countdown{font-size:25px;font-weight:800;color:#8cecf4;direction:ltr}
 </style></head><body><main>
 <header class="hero"><small>✦ دفتر برنامه‌ریزی و پیگیری درس‌ها ✦</small><div class="topbar"><h1 id="pageHeading">برنامه‌ریزی</h1><div class="person-menu"><button class="btn" id="peopleToggle" aria-label="فهرست اشخاص">⋮</button><div class="menu-pop" id="peopleMenu" hidden><div id="peopleList"></div><button class="btn menu-add" id="addPerson">＋ افزودن شخص جدید</button></div></div></div><p>هر روز یک قدم جلوتر؛ برنامه‌ات را بساز، انجام بده و پیشرفتت را ببین.</p><div class="quote" id="quote">موفقیت، نتیجه‌ی قدم‌های کوچک و پیوسته است.</div></header>
 <section class="panel goals-panel"><button class="goal-toggle" id="goalToggle" aria-expanded="false"><span>▸ هدف‌های برنامه‌ریزی من</span><span id="goalToggleHint">برای نمایش بزن</span></button><div class="goal-content" id="goalContent" hidden><p class="muted">برای هر هدف، یک عنوان و توضیح جداگانه بنویس.</p><input id="goalTitle" class="goal-input" placeholder="عنوان؛ مثلاً برنامه‌ریزی برای پیشرفت تحصیلی"><textarea id="goalDescription" class="goal-input goal-description" placeholder="توضیحات هدف؛ می‌خواهم با این برنامه به چه چیزی برسم؟"></textarea><div class="row"><button class="btn primary" id="addGoal">＋ افزودن هدف</button></div><div id="goalsList"></div></div></section>
 <div class="stats"><div class="stat"><b id="done">۰</b><span>انجام‌شده امروز</span></div><div class="stat"><b id="total">۰</b><span>کل فعالیت امروز</span></div><div class="stat"><b id="percent">۰٪</b><span>پیشرفت امروز</span></div></div>
 <section class="panel"><div class="head"><button class="btn" id="prev">ماه قبل</button><b id="month"></b><button class="btn" id="next">ماه بعد</button></div><div class="cal" id="calendar"></div><div class="muted" id="dateLabel"></div></section>
 <section class="panel"><div class="head"><h3 id="title">فعالیت‌های امروز</h3><button class="btn primary" id="add">＋ افزودن</button></div><div id="tasks"></div><div class="row"><button class="btn" id="notify">فعال‌سازی اعلان</button><button class="btn" id="backup">خروجی پشتیبان</button><label class="btn" for="restore">بازیابی پشتیبان</label><input id="restore" type="file" accept="application/json" hidden></div><p class="muted">اعلان‌ها فقط هنگام باز بودن برنامه بررسی می‌شوند؛ اعلان مطمئن در حالت بسته به سرویس سمت سرور نیاز دارد. اطلاعات روی همین دستگاه ذخیره می‌شود.</p></section>
+
+<section class="panel notify-panel" id="notificationsPanel">
+ <div class="head"><h3>اعلان‌ها</h3><span class="muted" id="noticeDate"></span></div>
+ <p class="muted">فعالیت‌های روز انتخاب‌شده در این بخش نمایش داده می‌شوند. برای هر فعالیت می‌توانی زمان اعلان جداگانه تعیین کنی.</p>
+ <div id="noticeTasks"></div>
+ <div class="notice-settings">
+  <b>جملات انگیزشی</b>
+  <div class="row">
+   <label><input type="radio" name="quoteMode" value="random" checked> جملات انگیزشی تصادفی</label>
+   <label><input type="radio" name="quoteMode" value="custom"> جملات انگیزشی دلخواه من</label>
+  </div>
+  <div id="customQuotesBox" hidden>
+   <input id="customQuoteInput" type="text" maxlength="180" placeholder="جمله انگیزشی خودت را بنویس">
+   <div class="row"><button class="btn primary" id="addCustomQuote">＋ افزودن جمله</button></div>
+   <div id="customQuotesList"></div>
+  </div>
+  <div class="notice-quote" id="quotePreview"></div>
+ </div>
+ <p class="muted">برای دریافت هشدار، مجوز اعلان مرورگر را فعال کن و سایت را باز نگه دار. هشدار و شمارش معکوس در نسخه وب هنگام بسته بودن مرورگر تضمین‌شده نیست.</p>
+</section>
+<div id="alarmOverlay" role="dialog" aria-modal="true">
+ <div class="alarm-card">
+  <h2 id="alarmTitle">زمان شروع فعالیت!</h2>
+  <p id="alarmMotivation"></p>
+  <p>برای قطع صدای هشدار، حاصل عبارت زیر را وارد کن:</p>
+  <h2 id="mathQuestion"></h2>
+  <input id="mathAnswer" inputmode="numeric" autocomplete="off" placeholder="پاسخ">
+  <button class="btn primary" id="submitMath">تأیید پاسخ</button>
+  <p class="muted" id="mathError"></p>
+ </div>
+</div>
+
 <section class="panel"><div class="head"><h3>گزارش هفتگی (شنبه تا جمعه)</h3><button class="btn" id="thisweek">هفته جاری</button></div><div id="weekly"></div></section>
 <div class="footer">برنامه‌ریزی شخصی؛ از همین‌جا شروع کن ✦</div></main>
 <script>
@@ -26,7 +74,7 @@ const jpFmt=new Intl.DateTimeFormat('en-US-u-ca-persian-nu-latn',{year:'numeric'
 function jp(d){let p=Object.fromEntries(jpFmt.formatToParts(d).map(x=>[x.type,x.value]));return {y:Number(p.year),m:Number(p.month),d:Number(p.day)}}
 function jalaliMonthDates(anchor){let p=jp(anchor),out=[];for(let i=-45;i<=45;i++){let d=new Date(anchor);d.setDate(anchor.getDate()+i);d.setHours(12,0,0,0);let q=jp(d);if(q.y===p.y&&q.m===p.m)out.push(d)}return out.sort((a,b)=>a-b)}
 function changeMonth(delta){let p=jp(view),y=p.y,m=p.m+delta;if(m<1){m=12;y--}if(m>12){m=1;y++}let probe=new Date(view);probe.setDate(probe.getDate()+delta*30);for(let i=-40;i<=40;i++){let d=new Date(probe);d.setDate(probe.getDate()+i);let q=jp(d);if(q.y===y&&q.m===m){view=d;render();return}}}
-function render(){let dates=jalaliMonthDates(view),first=dates[0],offset=(first.getDay()+1)%7;$('#month').textContent=new Intl.DateTimeFormat('fa-IR-u-ca-persian',{month:'long',year:'numeric'}).format(view);let c=days.map(x=>'<div class="dow">'+x[0]+'</div>').join('');for(let i=0;i<offset;i++)c+='<div></div>';for(let d of dates){let cl='';if(key(d)===key(today))cl+=' today';if(key(d)===key(selected))cl+=' selected';c+='<button class="'+cl+'" data-day="'+key(d)+'">'+jDay(d)+'</button>'}$('#calendar').innerHTML=c;$('#calendar').querySelectorAll('[data-day]').forEach(b=>b.onclick=()=>{selected=new Date(b.dataset.day+'T12:00:00');render()});$('#dateLabel').textContent=jdate(selected);$('#title').textContent='فعالیت‌های '+jdate(selected);let a=tasks(selected);$('#tasks').innerHTML=a.map(t=>'<div class="task '+(t.done?'done':'')+'"><input type="checkbox" data-check="'+t.id+'" '+(t.done?'checked':'')+'><span>'+esc(t.name)+'<small>'+(t.time?esc(t.time):'بدون زمان')+'</small></span><button data-edit="'+t.id+'">✎</button><button data-del="'+t.id+'">×</button></div>').join('')||'<p class="muted">فعالیتی ثبت نشده است.</p>';$('#tasks').querySelectorAll('[data-check]').forEach(b=>b.onchange=()=>{a.find(t=>t.id===b.dataset.check).done=b.checked;save()});$('#tasks').querySelectorAll('[data-edit]').forEach(b=>b.onclick=()=>{let t=a.find(t=>t.id===b.dataset.edit),n=prompt('عنوان فعالیت:',t.name);if(n===null)return;t.name=n.trim()||t.name;t.time=prompt('زمان (اختیاری):',t.time)||'';save()});$('#tasks').querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{if(confirm('حذف شود؟')){data[key(selected)]=a.filter(t=>t.id!==b.dataset.del);save()}});let done=a.filter(t=>t.done).length;$('#done').textContent=fa(done);$('#total').textContent=fa(a.length);$('#percent').textContent=fa(a.length?Math.round(done/a.length*100):0)+'٪';let s=startWeek(selected),w='',miss=0,all=0;for(let i=0;i<7;i++){let d=new Date(s);d.setDate(s.getDate()+i);let ar=data[key(d)]||[],left=ar.filter(t=>!t.done);all+=ar.length;miss+=left.length;w+='<div class="weekitem"><b>'+days[i]+' ـ '+jdate(d)+'</b><br><small>'+fa(ar.length-left.length)+' از '+fa(ar.length)+' انجام شده</small>'+(left.length?'<div class="muted">باقی‌مانده: '+left.map(t=>esc(t.name)).join('، ')+'</div>':'')+'</div>'}$('#weekly').innerHTML='<p class="muted">'+fa(all-miss)+' از '+fa(all)+' انجام شده؛ '+fa(miss)+' باقی‌مانده.</p>'+w;localStorage.setItem(storageKey,JSON.stringify(data))}
+function render(){let dates=jalaliMonthDates(view),first=dates[0],offset=(first.getDay()+1)%7;$('#month').textContent=new Intl.DateTimeFormat('fa-IR-u-ca-persian',{month:'long',year:'numeric'}).format(view);let c=days.map(x=>'<div class="dow">'+x[0]+'</div>').join('');for(let i=0;i<offset;i++)c+='<div></div>';for(let d of dates){let cl='';if(key(d)===key(today))cl+=' today';if(key(d)===key(selected))cl+=' selected';c+='<button class="'+cl+'" data-day="'+key(d)+'">'+jDay(d)+'</button>'}$('#calendar').innerHTML=c;$('#calendar').querySelectorAll('[data-day]').forEach(b=>b.onclick=()=>{selected=new Date(b.dataset.day+'T12:00:00');render()});$('#dateLabel').textContent=jdate(selected);$('#title').textContent='فعالیت‌های '+jdate(selected);let a=tasks(selected);$('#tasks').innerHTML=a.map(t=>'<div class="task '+(t.done?'done':'')+'"><input type="checkbox" data-check="'+t.id+'" '+(t.done?'checked':'')+'><span>'+esc(t.name)+'<small>'+(t.time?esc(t.time):'بدون زمان')+'</small></span><button data-edit="'+t.id+'">✎</button><button data-del="'+t.id+'">×</button></div>').join('')||'<p class="muted">فعالیتی ثبت نشده است.</p>';$('#tasks').querySelectorAll('[data-check]').forEach(b=>b.onchange=()=>{a.find(t=>t.id===b.dataset.check).done=b.checked;save()});$('#tasks').querySelectorAll('[data-edit]').forEach(b=>b.onclick=()=>{let t=a.find(t=>t.id===b.dataset.edit);if(isNoticeLocked(t)){alert('در بازه فعال اعلان، این فعالیت قابل ویرایش نیست.');return}let n=prompt('عنوان فعالیت:',t.name);if(n===null)return;t.name=n.trim()||t.name;t.time=prompt('زمان (اختیاری):',t.time)||'';save()});$('#tasks').querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{let t=a.find(x=>x.id===b.dataset.del);if(isNoticeLocked(t)){alert('در بازه فعال اعلان، این فعالیت قابل حذف نیست.');return}if(confirm('حذف شود؟')){data[key(selected)]=a.filter(t=>t.id!==b.dataset.del);save()}});let done=a.filter(t=>t.done).length;$('#done').textContent=fa(done);$('#total').textContent=fa(a.length);$('#percent').textContent=fa(a.length?Math.round(done/a.length*100):0)+'٪';let s=startWeek(selected),w='',miss=0,all=0;for(let i=0;i<7;i++){let d=new Date(s);d.setDate(s.getDate()+i);let ar=data[key(d)]||[],left=ar.filter(t=>!t.done);all+=ar.length;miss+=left.length;w+='<div class="weekitem"><b>'+days[i]+' ـ '+jdate(d)+'</b><br><small>'+fa(ar.length-left.length)+' از '+fa(ar.length)+' انجام شده</small>'+(left.length?'<div class="muted">باقی‌مانده: '+left.map(t=>esc(t.name)).join('، ')+'</div>':'')+'</div>'}$('#weekly').innerHTML='<p class="muted">'+fa(all-miss)+' از '+fa(all)+' انجام شده؛ '+fa(miss)+' باقی‌مانده.</p>'+w;localStorage.setItem(storageKey,JSON.stringify(data));renderNotifications()}
 function save(){localStorage.setItem(storageKey,JSON.stringify(data));render()}
 const goalsStorageKey=storageKey+'_goals';let goals=JSON.parse(localStorage.getItem(goalsStorageKey)||'[]');if(!Array.isArray(goals))goals=[];function saveGoals(){localStorage.setItem(goalsStorageKey,JSON.stringify(goals));renderGoals()}function renderGoals(){$('#goalsList').innerHTML=goals.map((g,i)=>'<div class="goal-card"><b>'+esc(g.title)+'</b>'+(g.description?'<p>'+esc(g.description)+'</p>':'<p class="muted">توضیحی ثبت نشده است.</p>')+'<div class="goal-actions"><button class="btn" data-goal-edit="'+i+'">ویرایش</button><button class="btn" data-goal-delete="'+i+'">حذف</button></div></div>').join('')||'<p class="muted">هنوز هدفی اضافه نکرده‌ای.</p>';$('#goalsList').querySelectorAll('[data-goal-edit]').forEach(b=>b.onclick=()=>{let g=goals[Number(b.dataset.goalEdit)],title=prompt('عنوان هدف:',g.title);if(title===null||!title.trim())return;let description=prompt('توضیحات هدف:',g.description||'');if(description===null)return;g.title=title.trim();g.description=description.trim();saveGoals()});$('#goalsList').querySelectorAll('[data-goal-delete]').forEach(b=>b.onclick=()=>{let i=Number(b.dataset.goalDelete);if(confirm('این هدف حذف شود؟')){goals.splice(i,1);saveGoals()}})}$('#addGoal').onclick=()=>{let title=$('#goalTitle').value.trim();if(!title){alert('اول عنوان هدف را بنویس.');$('#goalTitle').focus();return}let description=$('#goalDescription').value.trim();goals.push({id:'g'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),title,description});$('#goalTitle').value='';$('#goalDescription').value='';saveGoals()};renderGoals();
 function renderPeopleMenu(){$('#peopleList').innerHTML=people.map(p=>'<div class="person-row"><button class="btn person-open" data-person="'+esc(p.id)+'">'+esc(p.name)+'</button><button class="btn person-edit" data-person-edit="'+esc(p.id)+'" aria-label="ویرایش نام">✎</button><button class="btn person-delete" data-person-delete="'+esc(p.id)+'" aria-label="حذف شخص">×</button></div>').join('')||'<p class="muted">هنوز شخصی اضافه نشده است.</p>';$('#peopleList').querySelectorAll('[data-person]').forEach(b=>b.onclick=()=>{location.href=location.pathname+'?person='+encodeURIComponent(b.dataset.person)});$('#peopleList').querySelectorAll('[data-person-edit]').forEach(b=>b.onclick=()=>{let p=people.find(x=>x.id===b.dataset.personEdit),name=prompt('نام جدید شخص:',p.name);if(name===null||!name.trim())return;name=name.trim();if(people.some(x=>x.id!==p.id&&x.name.toLocaleLowerCase()===name.toLocaleLowerCase())){alert('این نام از قبل وجود دارد.');return}p.name=name;localStorage.setItem(peopleKey,JSON.stringify(people));renderPeopleMenu();if(isPersonPage&&activeId===p.id){$('#pageHeading').textContent='برنامه‌ریزی '+name;document.title=$('#pageHeading').textContent}});$('#peopleList').querySelectorAll('[data-person-delete]').forEach(b=>b.onclick=()=>{let p=people.find(x=>x.id===b.dataset.personDelete);if(!p)return;if(!confirm('شخص «'+p.name+'» و اطلاعات برنامه‌ریزی و هدف‌هایش از این دستگاه حذف شود؟'))return;people=people.filter(x=>x.id!==p.id);localStorage.setItem(peopleKey,JSON.stringify(people));localStorage.removeItem(p.id==='default'?'mrPlanner':'mrPlanner_person_'+p.id);localStorage.removeItem((p.id==='default'?'mrPlanner':'mrPlanner_person_'+p.id)+'_goals');if(isPersonPage&&activeId===p.id){location.href=location.pathname;return}renderPeopleMenu()})}
@@ -37,6 +85,74 @@ $('#backup').onclick=()=>{let b=new Blob([JSON.stringify(data,null,2)],{type:'ap
 $('#restore').onchange=async e=>{try{let obj=JSON.parse(await e.target.files[0].text());if(confirm('اطلاعات فعلی جایگزین شود؟')){data=obj;save()}}catch{alert('فایل معتبر نیست')}e.target.value=''};
 $('#notify').onclick=async()=>{if(!('Notification'in window)){alert('مرورگر اعلان را پشتیبانی نمی‌کند');return}let p=await Notification.requestPermission();alert(p==='granted'?'مجوز اعلان داده شد. اعلان‌ها هنگام باز بودن برنامه بررسی می‌شوند.':'مجوز اعلان داده نشد.')};
 function reminders(){if(!('Notification'in window)||Notification.permission!=='granted')return;let now=new Date(),hm=now.toTimeString().slice(0,5);(data[key(now)]||[]).filter(t=>t.time===hm&&!t.done).forEach(t=>{let k='n-'+key(now)+'-'+t.id;if(!sessionStorage.getItem(k)){new Notification('یادآوری برنامه‌ریزی',{body:t.name});sessionStorage.setItem(k,'1')}})}
-$('#quote').textContent=['«موفقیت، نتیجه‌ی قدم‌های کوچک و پیوسته است.»','«هر روز فرصت تازه‌ای برای بهتر شدن است.»','«پشتکار، فاصله‌ی هدف تا رسیدن است.»'][new Date().getDate()%3];render();setInterval(reminders,30000);if('serviceWorker'in navigator)navigator.serviceWorker.register('./sw.js').catch(()=>{});
+
+const noticeKey=storageKey+'_noticeSettings',quoteKey=storageKey+'_motivation';
+let noticeSettings=JSON.parse(localStorage.getItem(noticeKey)||'{}');
+let motivationSettings=JSON.parse(localStorage.getItem(quoteKey)||'{"mode":"random","items":[]}');
+if(!Array.isArray(motivationSettings.items))motivationSettings.items=[];
+const defaultQuotes=['هر قدم کوچک، تو را به هدفت نزدیک‌تر می‌کند.','شروع کن؛ پیشرفت با انجام دادن ساخته می‌شود.','به تلاشت اعتماد کن؛ امروز فرصت بهتر شدن است.','پشتکار، مسیر رسیدن به هدف را روشن می‌کند.'];
+function saveNoticeSettings(){localStorage.setItem(noticeKey,JSON.stringify(noticeSettings))}
+function saveMotivation(){localStorage.setItem(quoteKey,JSON.stringify(motivationSettings));renderMotivation()}
+function pickMotivation(){let list=motivationSettings.mode==='custom'&&motivationSettings.items.length?motivationSettings.items:defaultQuotes;return list[Math.floor(Math.random()*list.length)]}
+function renderMotivation(){
+ document.querySelectorAll('input[name="quoteMode"]').forEach(r=>r.checked=r.value===motivationSettings.mode);
+ $('#customQuotesBox').hidden=motivationSettings.mode!=='custom';
+ $('#customQuotesList').innerHTML=motivationSettings.items.map((q,i)=>'<div class="notice-item"><span class="notice-name">'+esc(q)+'</span><button class="btn" data-qdel="'+i+'">حذف</button></div>').join('')||'<p class="muted">هنوز جمله‌ای اضافه نشده است؛ فعلاً از جمله‌های تصادفی پیش‌فرض استفاده می‌شود.</p>';
+ $('#customQuotesList').querySelectorAll('[data-qdel]').forEach(b=>b.onclick=()=>{motivationSettings.items.splice(Number(b.dataset.qdel),1);saveMotivation()});
+ $('#quotePreview').textContent=pickMotivation();
+}
+document.querySelectorAll('input[name="quoteMode"]').forEach(r=>r.onchange=()=>{motivationSettings.mode=r.value;saveMotivation()});
+$('#addCustomQuote').onclick=()=>{let q=$('#customQuoteInput').value.trim();if(!q)return;motivationSettings.items.push(q);$('#customQuoteInput').value='';saveMotivation()};
+function timeMinutes(s){if(!/^([01]?[0-9]|2[0-3]):[0-5][0-9]$/.test(s||''))return null;let p=s.split(':').map(Number);return p[0]*60+p[1]}
+function isNoticeLocked(t){
+ if(!t)return false;let n=noticeSettings[t.id];if(!n||!n.enabled)return false;
+ let now=new Date(),start=timeMinutes(n.start),end=timeMinutes(n.end);if(start===null||end===null)return false;
+ let current=now.getHours()*60+now.getMinutes();return current>=start&&current<end&&key(now)===key(selected);
+}
+function renderNotifications(){
+ if(!$('#noticeTasks'))return;
+ $('#noticeDate').textContent='اعلان‌های '+jdate(selected);
+ let ar=tasks(selected);
+ $('#noticeTasks').innerHTML=ar.map(t=>{
+  let n=noticeSettings[t.id]||{},locked=isNoticeLocked(t);
+  return '<div class="notice-item"><div class="notice-name">'+esc(t.name)+'<small>'+(n.enabled?'اعلان فعال: '+esc(n.start)+' تا '+esc(n.end):'اعلان تنظیم نشده')+(locked?' · در حال اجرا و قفل ویرایش':'')+'</small></div><div class="notice-actions">'+(n.enabled?'<button class="btn" data-notice-edit="'+esc(t.id)+'" '+(locked?'disabled':'')+'>ویرایش زمان</button><button class="btn" data-notice-off="'+esc(t.id)+'" '+(locked?'disabled':'')+'>لغو اعلان</button>':'<button class="btn primary" data-notice-on="'+esc(t.id)+'">تأیید اعلان</button>')+'</div></div>';
+ }).join('')||'<p class="muted">برای این روز هنوز فعالیتی ثبت نشده است.</p>';
+ $('#noticeTasks').querySelectorAll('[data-notice-on],[data-notice-edit]').forEach(b=>b.onclick=()=>{
+  let t=ar.find(x=>x.id===(b.dataset.noticeOn||b.dataset.noticeEdit));if(!t)return;
+  if(isNoticeLocked(t)){alert('این فعالیت در حال اجراست و زمان اعلانش قابل تغییر نیست.');return}
+  let old=noticeSettings[t.id]||{},start=prompt('از چه ساعتی؟ (مثلاً 06:00)',old.start||'08:00');if(start===null)return;
+  let end=prompt('تا چه ساعتی؟ (مثلاً 08:00)',old.end||'09:00');if(end===null)return;
+  let sm=timeMinutes(start),em=timeMinutes(end);if(sm===null||em===null||em<=sm){alert('ساعت‌ها را درست وارد کن؛ ساعت پایان باید بعد از شروع و در همان روز باشد.');return}
+  noticeSettings[t.id]={start,end,enabled:true,triggered:false,completed:false};saveNoticeSettings();renderNotifications();startReminderLoop();
+ });
+ $('#noticeTasks').querySelectorAll('[data-notice-off]').forEach(b=>b.onclick=()=>{let id=b.dataset.noticeOff;if(isNoticeLocked(ar.find(t=>t.id===id))){alert('در زمان اجرای فعالیت نمی‌توان اعلان آن را لغو کرد.');return}if(confirm('اعلان این فعالیت لغو شود؟')){delete noticeSettings[id];saveNoticeSettings();renderNotifications()}});
+}
+let alarmAudio=null,activeAlarm=null,alarmInterval=null,mathExpected=null,countdownInterval=null;
+function beepStart(){beepStop();try{let AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;alarmAudio=new AC();let osc=alarmAudio.createOscillator(),gain=alarmAudio.createGain();osc.type='sine';osc.frequency.value=880;gain.gain.value=.12;osc.connect(gain);gain.connect(alarmAudio.destination);osc.start();alarmInterval=setInterval(()=>{if(!alarmAudio)return;osc.frequency.value=osc.frequency.value===880?660:880},450);window._alarmOsc=osc}catch(e){}}
+function beepStop(){if(alarmInterval)clearInterval(alarmInterval);alarmInterval=null;try{if(window._alarmOsc)window._alarmOsc.stop()}catch(e){}try{if(alarmAudio)alarmAudio.close()}catch(e){}alarmAudio=null;window._alarmOsc=null}
+function showAlarm(dateKey,task,setting){
+ activeAlarm={dateKey,taskId:task.id,setting};let x=Math.floor(Math.random()*8)+2,y=Math.floor(Math.random()*8)+2,plus=Math.random()<.5;mathExpected=plus?x+y:x-y;$('#mathQuestion').textContent=plus?(x+' + '+y+' = ؟'):(Math.max(x,y)+' − '+Math.min(x,y)+' = ؟');mathExpected=plus?x+y:Math.max(x,y)-Math.min(x,y);
+ $('#alarmTitle').textContent='زمان شروع: '+task.name;$('#alarmMotivation').textContent=pickMotivation();$('#mathAnswer').value='';$('#mathError').textContent='';$('#alarmOverlay').classList.add('show');beepStart();if('Notification'in window&&Notification.permission==='granted')new Notification('زمان شروع فعالیت',{body:task.name+'؛ '+pickMotivation()});
+}
+$('#submitMath').onclick=()=>{
+ if(!activeAlarm)return;let val=Number($('#mathAnswer').value.trim());if(!Number.isFinite(val)||val!==mathExpected){$('#mathError').textContent='پاسخ درست نیست؛ دوباره تلاش کن.';$('#mathAnswer').value='';beepStart();return}
+ beepStop();$('#alarmOverlay').classList.remove('show');let s=activeAlarm.setting;s.triggered=true;s.startedAt=Date.now();s.completed=false;saveNoticeSettings();activeAlarm=null;renderNotifications();renderCountdowns();
+};
+function renderCountdowns(){
+ let now=new Date(),all=[];
+ for(let [dateKey,items] of Object.entries(data)){for(let t of items||[]){let n=noticeSettings[t.id];if(n&&n.enabled&&n.startedAt&&!n.completed&&dateKey===key(now)){let end=new Date(dateKey+'T'+n.end+':00');let ms=end.getTime()-now.getTime();if(ms<=0){n.completed=true;if('Notification'in window&&Notification.permission==='granted')new Notification('پایان فعالیت',{body:t.name+' تمام شد. '+pickMotivation()});saveNoticeSettings()}else all.push({t,n,ms})}}}
+ let box=$('#runningTimers');if(!box)return;box.innerHTML=all.map(x=>'<div class="notice-item"><div class="notice-name">'+esc(x.t.name)+'<small>زمان باقی‌مانده</small><b class="countdown" data-count="'+x.t.id+'">'+formatDuration(x.ms)+'</b></div><button class="btn" data-finish="'+x.t.id+'">پایان زودهنگام فعالیت</button></div>').join('')||'<p class="muted">فعالیت زمان‌دارِ در حال اجرا وجود ندارد.</p>';
+ box.querySelectorAll('[data-finish]').forEach(b=>b.onclick=()=>{let id=b.dataset.finish;if(!confirm('فعالیت زودتر از موعد تمام شود؟'))return;let n=noticeSettings[id];if(n){n.completed=true;n.earlyFinished=true;saveNoticeSettings();alert(pickMotivation());renderNotifications();renderCountdowns()}});
+}
+function formatDuration(ms){let sec=Math.max(0,Math.floor(ms/1000)),h=Math.floor(sec/3600),m=Math.floor(sec%3600/60),s=sec%60;return [h,m,s].map(v=>String(v).padStart(2,'0')).join(':')}
+function reminderTick(){
+ let now=new Date(),dateKey=key(now),hm=now.toTimeString().slice(0,5),items=data[dateKey]||[];
+ for(let t of items){let n=noticeSettings[t.id];if(!n||!n.enabled||n.completed||n.triggered||n.start!==hm)continue;showAlarm(dateKey,t,n);break}
+ renderCountdowns();
+}
+function startReminderLoop(){if(window._noticeTimer)clearInterval(window._noticeTimer);window._noticeTimer=setInterval(reminderTick,10000);reminderTick()}
+
+const timerBox=document.createElement('div');timerBox.id='runningTimers';$('#notificationsPanel').appendChild(timerBox);
+renderMotivation();$('#quote').textContent=pickMotivation();render();startReminderLoop();setInterval(reminders,30000);setInterval(()=>{renderCountdowns();},1000);if('serviceWorker'in navigator)navigator.serviceWorker.register('./sw.js').catch(()=>{});
 </script><!-- goals-panel-build -->
 </body></html>
