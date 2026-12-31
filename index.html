@@ -36,7 +36,7 @@
    <label><input type="radio" name="quoteMode" value="random" checked> جملات انگیزشی تصادفی</label>
    <label><input type="radio" name="quoteMode" value="custom"> جملات انگیزشی دلخواه من</label>
   </div>
-  <div id="customQuotesBox" hidden>
+  <div class="notice-settings"><b>صدای هشدار</b><p class="muted">می‌توانی یک فایل صوتی کوتاه از گوشی انتخاب کنی؛ در غیر این صورت صدای پیش‌فرض پخش می‌شود.</p><input id="alarmSoundFile" type="file" accept="audio/*"><button class="btn" id="clearAlarmSound" type="button">استفاده از صدای پیش‌فرض</button><small id="alarmSoundStatus" class="muted"></small></div><div id="customQuotesBox" hidden>
    <input id="customQuoteInput" type="text" maxlength="180" placeholder="جمله انگیزشی خودت را بنویس">
    <div class="row"><button class="btn primary" id="addCustomQuote">＋ افزودن جمله</button></div>
    <div id="customQuotesList"></div>
@@ -103,6 +103,9 @@ function renderMotivation(){
 }
 document.querySelectorAll('input[name="quoteMode"]').forEach(r=>r.onchange=()=>{motivationSettings.mode=r.value;saveMotivation()});
 $('#addCustomQuote').onclick=()=>{let q=$('#customQuoteInput').value.trim();if(!q)return;motivationSettings.items.push(q);$('#customQuoteInput').value='';saveMotivation()};
+$('#alarmSoundStatus').textContent=customAlarmSound?'صدای دلخواه ذخیره شده است.':'صدای پیش‌فرض فعال است.';
+$('#alarmSoundFile').onchange=()=>{let file=$('#alarmSoundFile').files[0];if(!file)return;if(!file.type.startsWith('audio/')){alert('لطفاً یک فایل صوتی انتخاب کن.');return}if(file.size>2*1024*1024){alert('حجم فایل باید کمتر از ۲ مگابایت باشد.');return}let reader=new FileReader();reader.onload=()=>{customAlarmSound=String(reader.result);try{localStorage.setItem(soundKey,customAlarmSound);$('#alarmSoundStatus').textContent='صدای دلخواه ذخیره شد.'}catch(e){customAlarmSound='';alert('حافظه مرورگر برای ذخیره این فایل کافی نیست. یک فایل کوتاه‌تر انتخاب کن.')}};reader.readAsDataURL(file)};
+$('#clearAlarmSound').onclick=()=>{customAlarmSound='';localStorage.removeItem(soundKey);$('#alarmSoundFile').value='';$('#alarmSoundStatus').textContent='صدای پیش‌فرض فعال است.'};
 function timeMinutes(s){if(!/^([01]?[0-9]|2[0-3]):[0-5][0-9]$/.test(s||''))return null;let p=s.split(':').map(Number);return p[0]*60+p[1]}
 function isNoticeLocked(t){
  if(!t)return false;let n=noticeSettings[t.id];if(!n||!n.enabled)return false;
@@ -127,9 +130,9 @@ function renderNotifications(){
  });
  $('#noticeTasks').querySelectorAll('[data-notice-off]').forEach(b=>b.onclick=()=>{let id=b.dataset.noticeOff;if(isNoticeLocked(ar.find(t=>t.id===id))){alert('در زمان اجرای فعالیت نمی‌توان اعلان آن را لغو کرد.');return}if(confirm('اعلان این فعالیت لغو شود؟')){delete noticeSettings[id];saveNoticeSettings();renderNotifications()}});
 }
-let alarmAudio=null,activeAlarm=null,alarmInterval=null,mathExpected=null,countdownInterval=null;
+let alarmAudio=null,activeAlarm=null,alarmInterval=null,mathExpected=null,countdownInterval=null;const soundKey=storageKey+'_alarmSound';let customAlarmSound=localStorage.getItem(soundKey)||'';
 function beepStart(){beepStop();try{let AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;alarmAudio=new AC();let osc=alarmAudio.createOscillator(),gain=alarmAudio.createGain();osc.type='sine';osc.frequency.value=880;gain.gain.value=.12;osc.connect(gain);gain.connect(alarmAudio.destination);osc.start();alarmInterval=setInterval(()=>{if(!alarmAudio)return;osc.frequency.value=osc.frequency.value===880?660:880},450);window._alarmOsc=osc}catch(e){}}
-function beepStop(){if(alarmInterval)clearInterval(alarmInterval);alarmInterval=null;try{if(window._alarmOsc)window._alarmOsc.stop()}catch(e){}try{if(alarmAudio)alarmAudio.close()}catch(e){}alarmAudio=null;window._alarmOsc=null}
+function beepStop(){if(alarmInterval)clearInterval(alarmInterval);alarmInterval=null;try{if(window._alarmOsc)window._alarmOsc.stop()}catch(e){}try{if(alarmAudio){if(typeof alarmAudio.pause==='function'){alarmAudio.pause();alarmAudio.currentTime=0}else alarmAudio.close()}}catch(e){}alarmAudio=null;window._alarmOsc=null}
 function showAlarm(dateKey,task,setting){
  activeAlarm={dateKey,taskId:task.id,setting};let x=Math.floor(Math.random()*8)+2,y=Math.floor(Math.random()*8)+2,plus=Math.random()<.5;mathExpected=plus?x+y:x-y;$('#mathQuestion').textContent=plus?(x+' + '+y+' = ؟'):(Math.max(x,y)+' − '+Math.min(x,y)+' = ؟');mathExpected=plus?x+y:Math.max(x,y)-Math.min(x,y);
  $('#alarmTitle').textContent='زمان شروع: '+task.name;$('#alarmMotivation').textContent=pickMotivation();$('#mathAnswer').value='';$('#mathError').textContent='';$('#alarmOverlay').classList.add('show');beepStart();if('Notification'in window&&Notification.permission==='granted')new Notification('زمان شروع فعالیت',{body:task.name+'؛ '+pickMotivation()});
