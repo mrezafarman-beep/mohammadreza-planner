@@ -11,7 +11,7 @@
   "icons": [
     {
       "src": "./assets/plan-pishtaz-icon.webp",
-      "sizes": "128x128",
+      "sizes": "768x768",
       "type": "image/webp",
       "purpose": "any"
     },
