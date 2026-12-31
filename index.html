@@ -26,6 +26,21 @@
 <section class="panel"><div class="head"><button class="btn" id="prev">ماه قبل</button><b id="month"></b><button class="btn" id="next">ماه بعد</button></div><div class="cal" id="calendar"></div><div class="muted" id="dateLabel"></div></section>
 <section class="panel"><div class="head"><h3 id="title">فعالیت‌های امروز</h3><button class="btn primary" id="add">＋ افزودن</button></div><div id="tasks"></div><div class="row"><button class="btn" id="notify">فعال‌سازی اعلان</button><button class="btn" id="backup">خروجی پشتیبان</button><label class="btn" for="restore">بازیابی پشتیبان</label><input id="restore" type="file" accept="application/json" hidden></div><p class="muted">اعلان‌ها فقط هنگام باز بودن برنامه بررسی می‌شوند؛ اعلان مطمئن در حالت بسته به سرویس سمت سرور نیاز دارد. اطلاعات روی همین دستگاه ذخیره می‌شود.</p></section>
 
+
+<div id="alarmOverlay" role="dialog" aria-modal="true">
+ <div class="alarm-card">
+  <h2 id="alarmTitle">زمان شروع فعالیت!</h2>
+  <p id="alarmMotivation"></p>
+  <p>برای قطع صدای هشدار، حاصل عبارت زیر را وارد کن:</p>
+  <h2 id="mathQuestion"></h2>
+  <input id="mathAnswer" inputmode="numeric" autocomplete="off" placeholder="پاسخ">
+  <button class="btn primary" id="submitMath">تأیید پاسخ</button>
+  <p class="muted" id="mathError"></p>
+ </div>
+</div>
+
+<section class="panel"><div class="head"><h3>گزارش هفتگی (شنبه تا جمعه)</h3><button class="btn" id="thisweek">هفته جاری</button></div><div id="weekly"></div></section>
+
 <section class="panel notify-panel" id="notificationsPanel">
  <div class="head"><h3>اعلان‌ها</h3><span class="muted" id="noticeDate"></span></div>
  <p class="muted">فعالیت‌های روز انتخاب‌شده در این بخش نمایش داده می‌شوند. برای هر فعالیت می‌توانی زمان اعلان جداگانه تعیین کنی.</p>
@@ -45,19 +60,6 @@
  </div>
  <p class="muted">برای دریافت هشدار، مجوز اعلان مرورگر را فعال کن و سایت را باز نگه دار. هشدار و شمارش معکوس در نسخه وب هنگام بسته بودن مرورگر تضمین‌شده نیست.</p>
 </section>
-<div id="alarmOverlay" role="dialog" aria-modal="true">
- <div class="alarm-card">
-  <h2 id="alarmTitle">زمان شروع فعالیت!</h2>
-  <p id="alarmMotivation"></p>
-  <p>برای قطع صدای هشدار، حاصل عبارت زیر را وارد کن:</p>
-  <h2 id="mathQuestion"></h2>
-  <input id="mathAnswer" inputmode="numeric" autocomplete="off" placeholder="پاسخ">
-  <button class="btn primary" id="submitMath">تأیید پاسخ</button>
-  <p class="muted" id="mathError"></p>
- </div>
-</div>
-
-<section class="panel"><div class="head"><h3>گزارش هفتگی (شنبه تا جمعه)</h3><button class="btn" id="thisweek">هفته جاری</button></div><div id="weekly"></div></section>
 <div class="footer">برنامه‌ریزی شخصی؛ از همین‌جا شروع کن ✦</div></main>
 <script>
 const $=s=>document.querySelector(s),fa=n=>new Intl.NumberFormat('fa-IR').format(n),key=d=>{const y=d.getFullYear(),m=String(d.getMonth()+1).padStart(2,'0'),day=String(d.getDate()).padStart(2,'0');return y+'-'+m+'-'+day},today=new Date();
