@@ -193,4 +193,5 @@ function startReminderLoop(){if(window._noticeTimer)clearInterval(window._notice
 const timerBox=document.createElement('div');timerBox.id='runningTimers';$('#notificationsPanel').appendChild(timerBox);
 renderMotivation();$('#quote').textContent=pickMotivation();render();startReminderLoop();setInterval(reminders,30000);setInterval(()=>{renderCountdowns();},1000);if('serviceWorker'in navigator)navigator.serviceWorker.register('./sw.js').catch(()=>{});
 </script><!-- goals-panel-build -->
+<!-- per-activity alarm music -->
 </body></html>
