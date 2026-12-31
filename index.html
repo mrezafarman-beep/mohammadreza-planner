@@ -42,24 +42,33 @@
 <section class="panel"><div class="head"><h3>گزارش هفتگی (شنبه تا جمعه)</h3><button class="btn" id="thisweek">هفته جاری</button></div><div id="weekly"></div></section>
 
 <section class="panel notify-panel" id="notificationsPanel">
- <div class="head"><h3>اعلان‌ها</h3><span class="muted" id="noticeDate"></span></div>
- <p class="muted">فعالیت‌های روز انتخاب‌شده در این بخش نمایش داده می‌شوند. برای هر فعالیت می‌توانی زمان اعلان جداگانه تعیین کنی.</p>
- <div id="noticeTasks"></div>
- <div class="notice-settings">
-  <b>جملات انگیزشی</b>
+  <div class="head"><h3>اعلان‌ها</h3><span class="muted" id="noticeDate"></span></div>
+  <p class="muted">فعالیت‌های روز انتخاب‌شده در این بخش نمایش داده می‌شوند. برای هر فعالیت می‌توانی زمان اعلان جداگانه تعیین کنی.</p>
+  <div id="noticeTasks"></div>
+  <div class="notice-settings">
+   <b>صدای هشدار</b>
+   <p class="muted">می‌توانی یک فایل صوتی کوتاه از گوشی انتخاب کنی؛ در غیر این صورت صدای پیش‌فرض پخش می‌شود.</p>
+   <input id="alarmSoundFile" type="file" accept="audio/*">
+   <button class="btn" id="clearAlarmSound" type="button">استفاده از صدای پیش‌فرض</button>
+   <small id="alarmSoundStatus" class="muted"></small>
+  </div>
+  <p class="muted">برای دریافت هشدار، مجوز اعلان مرورگر را فعال کن و سایت را باز نگه دار. هشدار و شمارش معکوس در نسخه وب هنگام بسته بودن مرورگر تضمین‌شده نیست.</p>
+ </section>
+
+ <section class="panel" id="motivationPanel">
+  <div class="head"><h3>جملات انگیزشی</h3></div>
+  <p class="muted">مشخص کن هنگام اعلان‌ها از چه جمله‌هایی استفاده شود.</p>
   <div class="row">
    <label><input type="radio" name="quoteMode" value="random" checked> جملات انگیزشی تصادفی</label>
-   <label><input type="radio" name="quoteMode" value="custom"> جملات انگیزشی دلخواه من</label>
+   <label><input type="radio" name="quoteMode" value="custom"> جمله دلخواه من</label>
   </div>
-  <div class="notice-settings"><b>صدای هشدار</b><p class="muted">می‌توانی یک فایل صوتی کوتاه از گوشی انتخاب کنی؛ در غیر این صورت صدای پیش‌فرض پخش می‌شود.</p><input id="alarmSoundFile" type="file" accept="audio/*"><button class="btn" id="clearAlarmSound" type="button">استفاده از صدای پیش‌فرض</button><small id="alarmSoundStatus" class="muted"></small></div><div id="customQuotesBox" hidden>
+  <div id="customQuotesBox" hidden>
    <input id="customQuoteInput" type="text" maxlength="180" placeholder="جمله انگیزشی خودت را بنویس">
    <div class="row"><button class="btn primary" id="addCustomQuote">＋ افزودن جمله</button></div>
    <div id="customQuotesList"></div>
   </div>
   <div class="notice-quote" id="quotePreview"></div>
- </div>
- <p class="muted">برای دریافت هشدار، مجوز اعلان مرورگر را فعال کن و سایت را باز نگه دار. هشدار و شمارش معکوس در نسخه وب هنگام بسته بودن مرورگر تضمین‌شده نیست.</p>
-</section>
+ </section>
 <div class="footer">برنامه‌ریزی شخصی؛ از همین‌جا شروع کن ✦</div></main>
 <script>
 const $=s=>document.querySelector(s),fa=n=>new Intl.NumberFormat('fa-IR').format(n),key=d=>{const y=d.getFullYear(),m=String(d.getMonth()+1).padStart(2,'0'),day=String(d.getDate()).padStart(2,'0');return y+'-'+m+'-'+day},today=new Date();
