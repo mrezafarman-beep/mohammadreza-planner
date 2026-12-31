@@ -147,7 +147,7 @@ function renderCountdowns(){
 function formatDuration(ms){let sec=Math.max(0,Math.floor(ms/1000)),h=Math.floor(sec/3600),m=Math.floor(sec%3600/60),s=sec%60;return [h,m,s].map(v=>String(v).padStart(2,'0')).join(':')}
 function reminderTick(){
  let now=new Date(),dateKey=key(now),hm=now.toTimeString().slice(0,5),items=data[dateKey]||[];
- for(let t of items){let n=noticeSettings[t.id];if(!n||!n.enabled||n.completed||n.triggered||n.start!==hm)continue;showAlarm(dateKey,t,n);break}
+ for(let t of items){let n=noticeSettings[t.id];if(!n||!n.enabled||n.completed||n.triggered||n.start!==hm||(activeAlarm&&activeAlarm.taskId===t.id))continue;showAlarm(dateKey,t,n);break}
  renderCountdowns();
 }
 function startReminderLoop(){if(window._noticeTimer)clearInterval(window._noticeTimer);window._noticeTimer=setInterval(reminderTick,10000);reminderTick()}
